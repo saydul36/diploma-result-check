@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="Developer" content="Mr.Saydul Muntasir">
+  <meta name="agency" content="saydul36">
+  <meta name="keyword" content="ডিপ্লোমা রেজাল্ট, ডিপ্লোমা ফাইনাল রেজাল্ট, ডিপ্লোমা রেজাল্ট চেকার, Diploma Result, Diploma Final Result, Diploma Result Checker">
+  <meta name="Description" content="ডিপ্লোমা ফাইনাল রেজাল্ট চেক করার জন্য একটি মজার ওয়েব অ্যাপ্লিকেশন। এখানে তোমার নাম লিখে রেজাল্ট দেখো এবং মজার মেসেজ পাবে!">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 ডিপ্লোমা ফাইনাল রেজাল্ট চেকার 🎉</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #70e1f5, #ffd194);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+    }
+    h1 {
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px #00000044;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    button {
+      background: #ff7eb3;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4a9a;
+    }
+    .social-links {
+      margin-top: 25px;
+    }
+    .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 25px;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="text-center">🎓 ডিপ্লোমা রেজাল্ট চেকার 🎉</h1>
+  <div class="card">
+    <input type="text" id="studentName" placeholder="তোমার নাম লিখো">
+    <button id="checkResult">রেজাল্ট দেখো 😎</button>
+  </div>
+
+  <div class="social-links">
+    <h3>Contact With Developer</h3>
+    <a href="https://www.facebook.com/Saydul36" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com/saydul_muntasir_/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://github.com/saydul36" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://wa.me/8801831965094" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $('#checkResult').click(function(){
+        const name = $('#studentName').val().trim();
+        if(name === ""){
+          Swal.fire({
+            icon: 'error',
+            title: 'ওহ না! 😢',
+            text: 'তোমার নামটা দাও আগে ভাই!',
+          });
+          return;
+        }
+
+        const results = [
+          { icon: 'success', title: 'অভিনন্দন 🎉', text: `${name}, তুমি পাশ করেছো! এখন ট্রীট দাও 😋` },
+          { icon: 'info', title: 'আরেকটু চেষ্টার দরকার 😅', text: `${name}, ১ সাবজেক্ট রেফার্ড! কিন্তু আশা হারিও না 💪` },
+          { icon: 'warning', title: 'দারুণ কেস 😬', text: `${name}, ২ সাবজেক্ট রেফার্ড! পরের বার হবে ইনশাআল্লাহ 😅` },
+          { icon: 'error', title: 'ওফফফ 😭', text: `${name}, ৩ সাবজেক্ট রেফার্ড! বইয়ের সাথে একটু বেশি সময় কাটাও 📚` },
+          { icon: 'question', title: 'রহস্যময় 😜', text: `${name}, তোমার রেজাল্ট গোপন রাখা হয়েছে! হয়তো সিক্রেট এজেন্ট 🤫` },
+          { icon: 'error', title: 'ড্রপআউট 😭', text: `${name}, রিকশা চালাও আগামী সেমিস্টার থেকে 🚴‍♂️` },
+          { icon: 'success', title: 'গর্বের মুহূর্ত 🌟', text: `${name}, তুমি কলেজে প্রথম হয়েছো! 🥳` },
+          { icon: 'info', title: 'বেশ মজার ব্যাপার 🤭', text: `${name}, তোমার মার্কশিটে মিম প্রিন্ট হয়ে গেছে 😂` },
+          { icon: 'success', title: 'গোপন প্রতিভা 💡', text: `${name}, টিচার তোমার উত্তর দেখে অবাক 😮` },
+          { icon: 'warning', title: 'ওভার কনফিডেন্ট 😏', text: `${name}, তুমি নামই লিখো নাই কিন্তু পাশ করে গেছো 😅` },
+          { icon: 'info', title: 'সুপারস্টার 🌟', text: `${name}, তোমার জন্য আলাদা সার্টিফিকেট বানানো হচ্ছে! ✨` },
+          { icon: 'error', title: 'ফেল 😭', text: `${name}, টিচার তোমার উত্তর দেখে চা খাওয়া বন্ধ করে দিয়েছে ☕` },
+          { icon: 'success', title: 'পাশ করেছো ✅', text: `${name}, ৩.৫০ GPA নিয়ে দাপিয়ে বেড়াও 🎓` },
+          { icon: 'info', title: 'মজার খবর 😅', text: `${name}, রেজাল্টে “LOL” লেখা পেয়েছো 😂` },
+          { icon: 'warning', title: 'মিস্টেক মোড 😬', text: `${name}, প্রশ্ন অন্য বিষয়ের লিখে ফেলেছো! 🤦‍♂️` },
+          { icon: 'success', title: 'বাহ 👏', text: `${name}, তোমার উত্তর দেখে টিচারও হাসছে 😊` },
+          { icon: 'info', title: 'স্মার্ট মুভ 🧠', text: `${name}, তুমি কপি না করেও পাশ করেছো! 🚀` },
+          { icon: 'question', title: 'বিভ্রান্ত 😵‍💫', text: `${name}, তোমার রেজাল্টে নম্বরের বদলে ইমোজি আছে 😂` },
+          { icon: 'error', title: 'ফেইল 😭', text: `${name}, তোমার কপি এখন টিকটকে ভাইরাল 😅` },
+          { icon: 'success', title: 'অসাধারণ 🎉', text: `${name}, তোমার নাম প্রিন্সিপাল এর মুখে 😎` },
+          { icon: 'warning', title: 'রিস্কি রেজাল্ট 😬', text: `${name}, তোমার GPA ২.০০ কিন্তু চেহারা ৪.০০ 😆` },
+          { icon: 'error', title: 'ভাগ্যহত 😭', text: `${name}, তোমার রেজাল্ট “Pending” মোডে আটকে আছে 🕵️‍♂️` },
+          { icon: 'info', title: 'সাইলেন্ট কিলার 🤫', text: `${name}, কেউ ভাবেনি তুমি পাশ করবে কিন্তু করলে 😎` },
+          { icon: 'success', title: 'ভালো খবর 🎉', text: `${name}, তোমার প্র্যাকটিকাল এ ফুল মার্কস 🔥` },
+          { icon: 'warning', title: 'ডেঞ্জার জোন ⚠️', text: `${name}, তোমার রেজাল্ট দেখে টিচার মিটিং ডেকেছে 😬` },
+          { icon: 'info', title: 'মেমোরি লস 😅', text: `${name}, তুমি রেজাল্ট দেখেই ভুলে গেছো কী হলো 😵` },
+          { icon: 'error', title: 'ওহ না 😭', text: `${name}, তোমার কপি হারিয়ে গেছে রাস্তায় 😅` },
+          { icon: 'success', title: 'অপূর্ব 👑', text: `${name}, তুমি রোল মডেল! 🎯` },
+          { icon: 'question', title: 'সিক্রেট এজেন্ট 🕵️‍♀️', text: `${name}, তোমার রেজাল্ট এখনো হ্যাক করা হচ্ছে 😜` },
+          { icon: 'info', title: 'আশ্চর্য 😯', text: `${name}, টিচার তোমার কপি দিয়ে পাখা বানিয়েছে 🪭` },
+          { icon: 'warning', title: 'সাসপেন্স 😳', text: `${name}, তোমার রেজাল্ট ফিল্মের ক্লাইম্যাক্সের মতো! 🎬` },
+          { icon: 'error', title: 'কঠিন বাস্তব 😭', text: `${name}, তুমি পাশ করোনি কিন্তু স্টাইল ধরে রেখেছো 😎` },
+          { icon: 'success', title: 'টপার 🎯', text: `${name}, তোমার GPA দেখলে সবাই অবাক 😮` },
+          { icon: 'info', title: 'মিষ্টি ভুল 😅', text: `${name}, তোমার কপি টিচার অন্য রোল নম্বরে দিয়েছে 😂` },
+          { icon: 'warning', title: 'বিপদ 😬', text: `${name}, তুমি পাশ করেছো কিন্তু সেমিনার বাকি 😆` },
+          { icon: 'error', title: 'ড্রপআউট ঘোষণা 🚨', text: `${name}, আগামী সেমিস্টারে রিকশা চালাও 🚴‍♂️` },
+          { icon: 'success', title: 'হিরো অফ ব্যাচ 🦸‍♂️', text: `${name}, সবাই তোমাকে নিয়ে গর্বিত! ❤️` },
+          { icon: 'info', title: 'মজার কাহিনি 🤭', text: `${name}, তোমার রেজাল্ট টিচারও বিশ্বাস করছে না 😅` },
+          { icon: 'warning', title: 'সেমিস্টার হ্যাং 🌀', text: `${name}, সার্ভার ডাউন হয়ে গেছে তোমার রেজাল্টে 😂` },
+          { icon: 'error', title: 'ভাইরাল রেজাল্ট 📱', text: `${name}, তোমার রেজাল্ট এখন Facebook এ ট্রেন্ড করছে! 🤣` },
+          { icon: 'success', title: 'প্রো লেভেল 🎯', text: `${name}, তুমি ৩.৯৯ GPA নিয়ে থামোনি, ইতিহাস বানিয়েছো 🔥` },
+          { icon: 'info', title: 'আত্মবিশ্বাসী 😎', text: `${name}, টিচার বলছে “এই ছেলেটার ভবিষ্যৎ উজ্জ্বল” 🌟` },
+          { icon: 'warning', title: 'বড় ঝুঁকি 😬', text: `${name}, তুমি পাস করেছো কিন্তু টিচার ভীত 😆` },
+          { icon: 'error', title: 'ফাইনাল ফেল 😭', text: `${name}, তোমার জন্য নতুন ব্যাচ অপেক্ষায় 😅` },
+          { icon: 'question', title: 'রহস্য 😜', text: `${name}, তোমার GPA অদৃশ্য! কেউ জানে না 🙈` },
+          { icon: 'success', title: 'পাশ করে ফেলেছো 🎉', text: `${name}, এখন ঘুরতে যাও বন্ধুদের সাথে 😍` },
+          { icon: 'info', title: 'হাসির রেজাল্ট 😂', text: `${name}, তোমার মার্কশিটে “LOL” লেখা আছে 😆` },
+          { icon: 'warning', title: 'আতঙ্ক 😱', text: `${name}, প্রিন্সিপাল তোমার নাম নিচ্ছে মাইক হাতে 🎤` },
+          { icon: 'error', title: 'চরম ব্যর্থতা 😭', text: `${name}, তোমার GPA এখন -১ 😅` },
+          { icon: 'success', title: 'বীর ছাত্র 💪', text: `${name}, তুমি প্রমাণ করেছো পরিশ্রমের ফল মিষ্টি 🍬` }
+        ];
+
+        const random = Math.floor(Math.random() * results.length);
+        Swal.fire(results[random]);
+      });
+    });
+  </script>
+</body>
+</html>
+
